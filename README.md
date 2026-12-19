@@ -1,76 +1,105 @@
-This project was carried out physically with teamwork for the competition within the scope of the 2026 Turkcell codenight event. [Turkcell](https://turkcell.com.tr)
+<a id="top"></a>
 
-(Bu proje 2026 Turkcell codenight etkinliği kapsamında yarışma için fiziksel olarak takım çalışması ile yapılmıştır.)
-EN:
-🎓 EduCell - Turkcell CodeNight 2026
+# EduCell — Turkcell CodeNight 2026
 
-EduCell is an online learning platform that brings Turkcell's digital education vision to life through a secure, scalable, and intelligent infrastructure. More than just a course delivery website, the platform is powered by a robust Examination and Assessment Engine operating behind the scenes.
+![Python](https://img.shields.io/badge/Backend-FastAPI-009688?logo=fastapi&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-4169E1?logo=postgresql&logoColor=white)
+![SQLAlchemy](https://img.shields.io/badge/ORM-SQLAlchemy-D71F00)
+![Auth](https://img.shields.io/badge/Auth-JWT%20RBAC-000000?logo=jsonwebtokens&logoColor=white)
+![JavaScript](https://img.shields.io/badge/Frontend-HTML%20%2F%20JS-F7DF1E?logo=javascript&logoColor=black)
 
-🚀 Project Overview
+> 🇬🇧 **English** | [🇹🇷 Türkçe](#-türkçe)
 
-EduCell is a comprehensive educational ecosystem where users can consume hierarchical learning content organized as Courses → Modules → Lessons, participate in time-restricted examinations with server-side validation, receive automatic partial grading, and earn digitally generated certificates upon successful completion.
+> *Built collaboratively on-site during the **2026 Turkcell CodeNight** hackathon ([Turkcell](https://turkcell.com.tr)).*
 
-🛠 Technology Stack
-Backend: Python (FastAPI)
-Database: PostgreSQL (SQLAlchemy ORM)
-Frontend: HTML, JavaScript
-Authentication: JWT (JSON Web Token) based Role-Based Access Control (Instructor, Student, Administrator)
-🏗 Architectural Decisions and Data Flow
-Isolated Examination Service
+## Project Overview
 
-Exam duration management and score calculations are handled entirely within the backend service layer. The client is never trusted; answer options are randomized before delivery, and correct answers are removed from the payload to ensure exam integrity.
+**EduCell** is an online learning platform designed around a secure, scalable, and server-validated **Examination and Assessment Engine**. Users navigate hierarchical educational content (**Courses → Modules → Lessons**), complete time-restricted exams with server-side integrity checks, receive automatic partial credit grading, and earn digitally generated certificates upon completion.
 
-Partial Scoring Algorithm
+## Tech Stack
 
-A mathematical model is employed for multiple-choice questions to provide fair grading based on the proportion of correctly selected options, enabling automatic partial credit allocation.
+- **Backend:** Python (`FastAPI`)
+- **Database:** PostgreSQL (`SQLAlchemy` ORM)
+- **Frontend:** HTML, JavaScript
+- **Authentication:** JWT (JSON Web Token) with Role-Based Access Control (`Instructor`, `Student`, `Administrator`)
 
-Layered API Design
+## Architectural Decisions & Data Flow
 
-The application follows a modular architecture separated into Routers, Services, and Models, resulting in a maintainable, scalable, and loosely coupled codebase.
+### Isolated Examination Service
+Exam timing and score calculations execute exclusively inside the backend service layer. The client is never trusted: answer options are randomized prior to delivery and correct answers are stripped from API payloads to preserve exam integrity.
 
-⚙️ Installation and Setup
-Backend:
-Clone the repository: git clone `https://github.com/sytali0/turkcell_code_night`
-Install the required dependencies: `pip install -r requirements.txt`
-Start the development server: `uvicorn main:app --reload`
-Access the API documentation (Swagger): `http://localhost:8000/docs`
+### Partial Scoring Algorithm
+A mathematical scoring model evaluates multiple-choice questions proportionally based on correctly selected options, enabling fair automatic partial credit allocation.
 
-Frontend:
-Navigate to the frontend directory: `cd frontend`
-Install the dependencies: `npm install`
-Launch the application: `npm run dev`
+### Layered API Design
+The codebase follows a clean modular architecture separated into **Routers**, **Services**, and **Models** (`app/routers/`, `app/models/`, `app/core/`), keeping components maintainable, scalable, and loosely coupled.
 
-👥 Team: Uykusuzlar (Insomniacs)
-Erencan Yılmaz – API Architect & Algorithm Developer
-Buğra Yolaçar – Database & Backend Architect
-Seyit Ali Arslan – Frontend Developer
-----------------------------------------------------------------------------------------------------------------
-TR:
-🎓 EduCell - Turkcell CodeNight 2026
-EduCell, Turkcell'in dijital eğitim vizyonunu hayata geçiren; güvenli, ölçeklenebilir ve akıllı bir çevrimiçi öğrenme platformudur. Bu proje, sadece bir kurs izleme sitesi değil, arka planda çalışan güçlü bir "Sınav ve Değerlendirme Motoru" ile donatılmıştır.
-🚀 Proje Özeti
-Kullanıcıların hiyerarşik yapıdaki (Kurs → Modül → Ders) eğitim içeriklerini tüketebildiği, süre kısıtlamalı ve server-side doğrulanan sınavlara girebildiği, otomatik kısmi puanlama ve dijital sertifika üretimi sunan uçtan uca bir eğitim ekosistemidir.
-🛠 Teknoloji Yığını (Tech Stack)
-Backend: Python (FastAPI)
-Veritabanı: PostgreSQL (SQLAlchemy ORM)
-Frontend: HTML-JS
-Kimlik Doğrulama: JWT (JSON Web Token) tabanlı Rol Bazlı Erişim (Eğitmen, Öğrenci, Admin)
-🏗 Mimari Kararlar ve Veri Akışı
-İzole Sınav Servisi: Sınav süresi kontrolü ve puan hesaplamaları tamamen servis katmanında (Backend) yapılmıştır. İstemciye asla güvenilmez; sorular gönderilirken şıklar karıştırılır ve doğru cevaplar payload'dan silinir.
-Kısmi Puanlama Algoritması: Çoklu seçimli sorularda matematiksel bir model kullanılarak, kullanıcının seçtiği doğru şık oranında adil puanlama yapılır.
-Katmanlı API Tasarımı: Routers, Services ve Models olarak ayrılan yapı sayesinde birbirine bağımlı olmayan, sürdürülebilir bir kod tabanı oluşturulmuştur.
-⚙️ Kurulum ve Çalıştırma
-Backend
-Repoyu klonlayın: `git clone https://github.com/sytali0/turkcell_code_night`
-Gerekli paketleri yükleyin: `pip install -r requirements.txt`
-Sunucuyu başlatın: `uvicorn main:app --reload`
-API Dokümantasyonu (Swagger): Tarayıcıda `http://localhost:8000/docs` adresine gidin.
-Frontend
-Frontend dizinine gidin: `cd frontend`
-Bağımlılıkları yükleyin: `npm install`
-Uygulamayı başlatın: `npm run dev`
+## Installation & Setup
 
-👥 Takım: Uykusuzlar
-Erencan Yılmaz - API Architect & Algoritma Geliştirici
-Buğra Yolaçar - Database & Backend Mimarı
-Seyit Ali Arslan - Frontend Developer
+### Backend
+```bash
+git clone https://github.com/sytali0/turkcell_code_night.git
+cd turkcell_code_night
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+API documentation (Swagger UI): `http://localhost:8000/docs`
+
+### Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+## Team — Uykusuzlar (Insomniacs)
+
+- **Erencan Yılmaz** — API Architect & Algorithm Developer
+- **Buğra Yolaçar** — Database & Backend Architect
+- **Seyit Ali Arslan** — Frontend Developer
+
+---
+
+## 🇹🇷 Türkçe
+
+[⬆️ Back to English / İngilizce'ye Dön](#top)
+
+> *Bu proje **2026 Turkcell CodeNight** etkinliği kapsamında yarışma için fiziksel olarak takım çalışması ile geliştirilmiştir ([Turkcell](https://turkcell.com.tr)).*
+
+### Proje Özeti
+
+**EduCell**, Turkcell'in dijital eğitim vizyonunu hayata geçiren; güvenli, ölçeklenebilir ve arka planda çalışan güçlü bir **Sınav ve Değerlendirme Motoru** ile donatılmış çevrimiçi öğrenme platformudur. Kullanıcılar hiyerarşik içerikleri (**Kurs → Modül → Ders**) takip edebilir, süre kısıtlamalı ve sunucu taraflı doğrulanan sınavlara girebilir, otomatik kısmi puanlama alabilir ve dijital sertifika kazanabilir.
+
+### Teknoloji Yığını
+- **Backend:** Python (`FastAPI`)
+- **Veritabanı:** PostgreSQL (`SQLAlchemy` ORM)
+- **Frontend:** HTML, JavaScript
+- **Kimlik Doğrulama:** JWT (JSON Web Token) tabanlı Rol Bazlı Erişim Kontrolü (`Eğitmen`, `Öğrenci`, `Admin`)
+
+### Mimari Kararlar ve Veri Akışı
+- **İzole Sınav Servisi:** Sınav süresi kontrolü ve puan hesaplamaları tamamen servis katmanında (backend) yapılır. İstemciye güvenilmez; şıklar karıştırılarak gönderilir ve doğru cevaplar payload'dan çıkarılır.
+- **Kısmi Puanlama Algoritması:** Çoklu seçimli sorularda matematiksel bir model ile seçilen doğru şık oranında adil kısmi puanlama yapılır.
+- **Katmanlı API Tasarımı:** `Routers`, `Services` ve `Models` ayrımı sayesinde bakımı kolay ve sürdürülebilir bir kod tabanı oluşturulmuştur.
+
+### Kurulum ve Çalıştırma
+
+**Backend:**
+```bash
+git clone https://github.com/sytali0/turkcell_code_night.git
+cd turkcell_code_night
+pip install -r requirements.txt
+uvicorn main:app --reload
+```
+Swagger API dokümantasyonu: `http://localhost:8000/docs`
+
+**Frontend:**
+```bash
+cd frontend
+npm install
+npm run dev
+```
+
+### Takım — Uykusuzlar
+- **Erencan Yılmaz** — API Architect & Algoritma Geliştirici
+- **Buğra Yolaçar** — Database & Backend Mimarı
+- **Seyit Ali Arslan** — Frontend Developer
